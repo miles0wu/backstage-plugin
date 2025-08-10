@@ -39,3 +39,29 @@ spec:
     message ExampleMessage {
       string example = 1;
     };
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: some-data-source
+spec:
+  type: datasource
+  lifecycle: experimental
+  owner: guests
+  system: examples
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: my-dataset
+spec:
+  type: dataset
+  lifecycle: experimental
+  owner: guests
+  system: examples
+  relations:
+    - type: usesDataFrom
+      targetRef: resource:default/some-data-source
+  

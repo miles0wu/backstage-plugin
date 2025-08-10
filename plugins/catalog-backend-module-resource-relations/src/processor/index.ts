@@ -1,0 +1,1 @@
+export { ResourceRelationsProcessor } from './ResourceRelationsProcessor';
